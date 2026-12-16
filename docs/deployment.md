@@ -2,11 +2,23 @@
 
 ## Cluster
 
-4-node kubeadm cluster (Kubernetes v1.34.9, containerd, Flannel) on Duke
-VCM VMs; control plane `vcm-53796.vm.duke.edu`. Images live on
-`ghcr.io/duke-ece/*`; every namespace that runs them has the `ghcr-pull`
-imagePullSecret. ingress-nginx runs as a DaemonSet with `hostNetwork`
-(every node serves 80/443); TLS via cert-manager Let's Encrypt.
+As of 2026-12-16, the recovered PolyAgent cluster has two Duke VCM nodes:
+`vcm-53831.vm.duke.edu` (control plane, API at `67.159.65.172:6443`) and
+`vcm-52343.vm.duke.edu` (worker). It uses kubeadm, Kubernetes v1.34.9,
+containerd, and Flannel. The former control plane `vcm-53796` is offline.
+The new cluster still has one control plane, so its API and etcd remain a
+single point of failure.
+
+Images live on `ghcr.io/duke-ece/*`; `default` and `pi-sandbox-system` have
+the `ghcr-pull` imagePullSecret. ingress-nginx runs as a DaemonSet with
+`hostNetwork`, so both nodes serve ports 80/443. Both PolyAgent domains
+remain bound to `vcm-52343` through Duke VCM aliases. TLS is issued by
+cert-manager and Let's Encrypt.
+
+An etcd snapshot is stored at `/var/lib/etcd/polyagent-recovery-20261216.db`
+on the control plane and a root-only copy at
+`/root/polyagent-recovery/etcd-snapshot-20261216.db` on `vcm-52343`.
+These files contain Kubernetes Secrets and must remain private.
 
 ## Workloads
 
@@ -28,7 +40,8 @@ operations in that namespace only.
 |--------|---------|----------|
 | `ghcr-pull` | all | ghcr pull credentials |
 | `supabase-service-role` | backend, session-manager | Supabase service key (`key`) |
-| `session-service-token` | session-manager, agent-runtime | shared `x-service-token` |
+| `session-service-token` | session-manager, agent-runtime, sandbox-manager | shared `x-service-token`; copy exists in `default` and `pi-sandbox-system` |
+| `cube-api-key` | sandbox-manager | Cube API key in `pi-sandbox-system` |
 | `agent-runtime-llm` | agent-runtime (optional) | env LLM fallback key |
 | `*-tls` | ingress | cert-manager issued |
 
@@ -40,7 +53,9 @@ Secrets are created with `kubectl create secret` — never committed.
 2. **On push to `main` only**: docker buildx → push
    `ghcr.io/duke-ece/<repo>:{sha,latest}` → write the `KUBE_CONFIG`
    secret to a kubeconfig → `kubectl apply -f k8s.yaml` →
-   `kubectl set image … :<sha>` → wait for rollout.
+   `kubectl set image … :<sha>` → wait for rollout. The sandbox-manager
+   workflow updates its existing Deployment image and waits for rollout;
+   cluster-scoped namespace and RBAC changes require an administrator.
 
 Exceptions: `protos` (CI = buf lint/breaking/drift + `go build`; shipped
 via Go module tags), `managed-agents-docs` (this site → GitHub Pages),
