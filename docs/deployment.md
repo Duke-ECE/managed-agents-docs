@@ -2,16 +2,17 @@
 
 ## Cluster
 
-As of 2026-12-16, the recovered PolyAgent cluster has two Duke VCM nodes:
-`vcm-53831.vm.duke.edu` (control plane, API at `67.159.65.172:6443`) and
-`vcm-52343.vm.duke.edu` (worker). It uses kubeadm, Kubernetes v1.34.9,
-containerd, and Flannel. The former control plane `vcm-53796` is offline.
+As of 2026-12-16, the recovered PolyAgent cluster has three Duke VCM nodes:
+`vcm-53831.vm.duke.edu` (control plane, API at `67.159.65.172:6443`),
+`vcm-52343.vm.duke.edu` (worker), and `vcm-55956.vm.duke.edu` (worker).
+It uses kubeadm, Kubernetes v1.34.9, containerd, and Flannel. The former
+control plane `vcm-53796` is offline.
 The new cluster still has one control plane, so its API and etcd remain a
 single point of failure.
 
 Images live on `ghcr.io/duke-ece/*`; `default` and `pi-sandbox-system` have
 the `ghcr-pull` imagePullSecret. ingress-nginx runs as a DaemonSet with
-`hostNetwork`, so both nodes serve ports 80/443. Both PolyAgent domains
+`hostNetwork`, so all three nodes serve ports 80/443. Both PolyAgent domains
 remain bound to `vcm-52343` through Duke VCM aliases. TLS is issued by
 cert-manager and Let's Encrypt.
 
