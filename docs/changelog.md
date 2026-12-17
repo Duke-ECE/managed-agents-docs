@@ -2,6 +2,13 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-11-21 — Google sign-in and homepage source link
+
+- The web console keeps existing email/password sign-in and GitHub OAuth, with
+  no email signup control. Google OAuth has been added to the login page and
+  enabled in Supabase. The homepage links to the PolyAgent source repository. New
+  users remain guests until granted platform LLM access. Email signup remains deferred.
+
 ## 2026-11-10 — PolyAgent console, mobile app, and Cube pilot
 
 - PolyAgent is the product name across the console, mobile app, CLI, SDK,

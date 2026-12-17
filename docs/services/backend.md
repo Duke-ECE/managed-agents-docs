@@ -29,7 +29,7 @@ open mode (local dev only, loud startup warning).
 
 ## Access model (team whitelist)
 
-Sign-in is open (email/password + GitHub OAuth), but the **platform
+First-time OAuth sign-in may create an account, but the **platform
 default LLM provider is gated** by the `team_members` table (RLS,
 service-role only): a browser that sends no API key gets the default
 injected only if its email is whitelisted — otherwise
@@ -38,6 +38,11 @@ User-supplied keys always pass. Members with `role='admin'` manage the
 whitelist via `/api/admin/members`; the `internal/access/` slice owns
 the rules, `internal/infrastructure/teammembers/` is the PostgREST
 adapter. Open mode disables the gate.
+
+The web console retains email/password sign-in for existing accounts and offers
+GitHub and Google OAuth. Google OAuth is enabled in Supabase and deployed in the frontend.
+Supabase global signup stays enabled for first-time
+OAuth users. The web console currently hides the email signup entry point.
 
 gRPC→HTTP error mapping: `NOT_FOUND→404`, `PERMISSION_DENIED→403`,
 `FAILED_PRECONDITION→410`, `RESOURCE_EXHAUSTED→429`, everything else→500.

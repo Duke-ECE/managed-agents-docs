@@ -66,7 +66,8 @@ via Go module tags), `managed-agents-docs` (this site → GitHub Pages),
 
 Project `managed_agents` (Canada Central). Used for:
 
-- **Auth** — email/password (GitHub OAuth planned). JWKS endpoint used
+- **Auth** — email/password, GitHub OAuth, and Google OAuth for the web console.
+  The web console currently hides the email signup entry point. JWKS endpoint used
   by the backend; the CLI is linked in `managed-agents-backend` and
   `session-manager`.
 - **Postgres** — `llm_providers`, `agent_sessions`, `agent_messages`,

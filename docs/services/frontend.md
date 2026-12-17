@@ -1,8 +1,12 @@
 # Frontend (managed-agents-frontend)
 
 React 19 + Vite 7 + Tailwind 4 SPA (PolyAgent Console), served by
-nginx. Sign-in via Supabase: email/password, or GitHub OAuth with
+nginx. The web console signs in through Supabase email/password or GitHub OAuth
+and offers Google OAuth. OAuth has
 deep-link restore (the intended path survives the OAuth round-trip).
+First-time OAuth sign-in creates an account. It does not grant platform LLM
+access; an administrator must still grant the member role, or the user can
+use an own-key agent. There is no email registration control in the web UI.
 
 ## Routes
 
