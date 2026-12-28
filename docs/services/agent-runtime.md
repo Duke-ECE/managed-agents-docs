@@ -58,6 +58,13 @@ sandbox manager's `sandbox.v3.SessionSandboxService` when
 a CubeSandbox workspace during the bounded development pilot. An unset
 address uses `NullExecutor` and reports that tool execution is unavailable.
 
+The local Alibaba integration branch adds optional `SANDBOX_SERVICE_TOKEN`
+support on ensure, execute and close RPCs. It is distinct from `SERVICE_TOKEN`
+and from the provider API key. Unset preserves legacy Cube compatibility;
+the authenticated Alibaba manager rejects absent/wrong tokens without fallback.
+This client change was verified in a local Compose browser-to-Alibaba command
+test under an explicit local-only CI exception, not a production rollout.
+
 ## Environment
 
 | Var | Default | Notes |

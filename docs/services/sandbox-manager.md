@@ -21,6 +21,48 @@ share a workspace. The pilot allows two active workspaces and uses a
 backend requests workspace closure. Workspace cleanup remains best effort,
 and tracking lost workspaces across manager restarts is a rollout gate.
 
+## Alibaba adapter: verified local pilot, not a production rollout
+
+An independent local feature branch adds an opt-in Alibaba Cloud Agent Sandbox
+Express provider behind the same v3 contract. Local HTTP/TCP tests and an
+authorized live `base` template smoke in `cn-hangzhou` passed on 2026-12-28:
+create, bash, write, edit, read and delete, followed by an empty owned-instance
+check. A subsequent explicitly authorized local-only CI exception enabled the
+Compose pilot: browser chat with the DeepSeek test agent emitted a successful
+`bash` tool result for `pwd` (`/workspace`), and ending the chat released the
+instance. This is not a public release or production rollout.
+It does not change the deployed Cube pilot. The data plane uses instance-specific
+hostnames; a shared E2B gateway override failed live initialization.
+
+`SANDBOX_PROVIDER=aliyun` selects a v3-only server without Kubernetes/Cube startup.
+It requires `POLYAGENT_ALI_SANDBOX` (manager-only API key), `ALI_SANDBOX_OWNER`
+(stable deployment label), `ALI_SANDBOX_TEMPLATE_ID`, and a distinct
+`SANDBOX_SERVICE_TOKEN`. `ALI_SANDBOX_REGION` defaults to `cn-hangzhou`.
+All RPCs require `authorization: Bearer <SANDBOX_SERVICE_TOKEN>`; keep the
+plaintext gRPC listener private and do not publish its host port.
+
+The bounded pilot allows one concurrent instance per manager replica, requests
+a 300-second instance timeout, caps commands at 30 seconds, and does not prewarm,
+renew or resume instances. API creation requests disable Internet access and
+inject no database/model credentials. Network enforcement still needs cloud
+acceptance. An uncertain create blocks additional creates. Failed initialization
+or uncertain command execution attempts deletion; TTL remains the fallback.
+These limits are not a monetary spending cap.
+
+Because SDK reconnect can renew an instance, this pilot only uses handles created
+by the running process. Untracked owned instances block startup after restart
+until expiry/cleanup. There is no durable recovery, distributed quota or immediate
+cloud drain on shutdown. Use one manager and disposable sessions.
+
+The private local deployment repository has a separate `compose.aliyun.yaml`
+override and `aliyun` profile. Default startup remains tools-off. The override
+requires explicitly selected compatible manager/runtime/backend images and a
+separate internal token. One local end-to-end browser command passed; general
+release/review remains pending. Start a new chat after changing the agent prompt
+or after the fixed sandbox lifetime expires. End the chat to request cleanup;
+closing the browser alone does not release it. Live smoke tests are opt-in and
+billable, disabled in normal tests and CI, and must not retry creates blindly.
+
 ## The pool
 
 A controller (5s tick) keeps `POOL_SIZE` warm sandboxes. Pod label

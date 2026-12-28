@@ -71,6 +71,14 @@ the browser; the table is RLS-locked to the service role.
 
 ## Environment
 
+The local Alibaba integration branch adds optional `SANDBOX_SERVICE_TOKEN` bearer
+metadata to the dedicated `SANDBOX_MANAGER_ADDR` connection for session cleanup.
+It replaces inherited authorization rather than forwarding browser credentials.
+No token is sent on unrelated runtime/session-manager connections. Missing tokens
+preserve legacy Cube behavior but are rejected by the Alibaba manager. Ownership
+checks and successful durable end/purge still precede sandbox cleanup. These
+changes are locally verified, not deployed.
+
 | Var | Default | Notes |
 |-----|---------|-------|
 | `PORT` | `8080` | |
