@@ -65,26 +65,29 @@ billable, disabled in normal tests and CI, and must not retry creates blindly.
 
 ### Lifecycle administration in local Compose
 
-The opt-in lifecycle stack exposes **Workspaces** in the PolyAgent sidebar to
-signed-in users. Users can browse workspaces linked to their chats, check
-runtime and file status, and start a chat in an existing workspace.
-Administrators can open **Sandbox** to inspect deployment-wide instances and
-edit lifecycle policy. The inventory separates running, sleeping,
-transitioning, and uncertain state.
-The default **Current instances** view includes transitions and records that
-need inspection. Choose **All workspaces** to include released or absent
-compute. Each row groups shared session bindings and shows the next eligible
-lifecycle milestone when known. Expand a row for full IDs, timestamps,
-deadlines and the applied policy revision. Refreshing reads manager metadata.
+The opt-in lifecycle stack exposes **Projects** (`/workspaces`) and **Sandbox**
+(`/sandboxes`) in the PolyAgent sidebar to every signed-in user. Projects is
+the project and chat directory. Each project shows its sandbox runtime state
+and file-save state; the chat's Project panel exposes the per-session status
+and lifecycle actions.
 
-Administrators can edit the deployment's idle sleep switch, idle duration, sleep
-retention, provider lease, and archive timeout. Newly created instances use
-the saved revision. The earlier bounded pilot above remains a separate profile.
+The **Sandbox** page is owner-scoped. It shows the signed-in user's sandbox
+usage summary, their current running/sleeping/transitioning sandboxes, and
+their own policy. Each row links back to its project in Projects or to a chat;
+the page intentionally does not repeat an "all workspaces" project directory.
+Users can edit sleep-when-idle, idle timeout, and sleep retention within the
+deployment's ranges. Changes apply to newly created sandboxes; existing
+sandboxes keep the policy revision they started with.
 
-The deployment instance limit defaults to **Unlimited**. Administrators can
-set a finite limit that counts creating, running, and sleeping instances.
-Changing the limit affects new allocations. Each workspace keeps its own
-instance identity and lifecycle.
+The `admin` role is not a sandbox superuser. It only adds account/platform LLM
+access management and platform LLM provider management. Deployment-wide
+settings such as instance capacity, provider lease, archive timeout, quotas,
+and user-policy bounds are deployment configuration, not an administrator
+Sandbox page. The previous browser-facing `/api/admin/sandboxes` and
+`/api/admin/workspace-policy` routes are removed. The deployment instance
+limit defaults to **Unlimited** and counts creating, running, and sleeping
+instances at allocation time. The earlier bounded pilot above remains a
+separate profile.
 
 ## The pool
 

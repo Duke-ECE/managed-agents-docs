@@ -12,10 +12,12 @@ use an own-key agent. There is no email registration control in the web UI.
 
 `/` is the public product homepage; `/login` is public. `/console` is the
 signed-in Overview page for starting a chat and reopening recent sessions. The guarded
-console routes are Chat (`/chat`, `/chat/:id`), Sessions (`/sessions`), Agents
-(`/agents`), API Keys (`/keys`), and admin-only LLM Access (`/admin`). A direct
-login defaults to `/console`; guarded deep links return to their intended
-route after sign-in. Older `/keys?tab=docs` links redirect to the public
+console routes are Chat (`/chat`, `/chat/:id`), Projects (`/workspaces`),
+Sandbox (`/sandboxes`), Sessions (`/sessions`), Agents (`/agents`), API Keys
+(`/keys`), and admin-only LLM Access (`/admin`). Projects and Sandbox appear
+when the workspace lifecycle feature is enabled and are available to every
+signed-in user. A direct login defaults to `/console`; guarded deep links
+return to their intended route after sign-in. Older `/keys?tab=docs` links redirect to the public
 [API guide](../developers/api-guide). Unknown frontend paths show a 404 page.
 
 **Every remaining page talks to the real backend** — the mock pages
@@ -32,6 +34,10 @@ roles. The nav item appears only when `GET /api/me` reports `is_admin`;
 the backend enforces admin regardless. Whitelisted members may use the
 platform-default LLM provider; everyone else must configure their own
 key in a private agent template.
+
+The administrator role exists for account and platform LLM provider management.
+It does not unlock Projects, chats, sandboxes, or sandbox policy: those remain
+owner-scoped for administrators and ordinary users alike.
 
 ## The chat page
 
