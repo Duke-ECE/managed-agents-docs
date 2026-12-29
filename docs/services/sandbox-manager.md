@@ -63,6 +63,21 @@ or after the fixed sandbox lifetime expires. End the chat to request cleanup;
 closing the browser alone does not release it. Live smoke tests are opt-in and
 billable, disabled in normal tests and CI, and must not retry creates blindly.
 
+### Lifecycle administration in local Compose
+
+The opt-in lifecycle stack exposes **Sandbox** in the PolyAgent sidebar to
+staging administrators. Its inventory shows the sandbox manager's recorded
+instances and separates running, sleeping, transitioning, and uncertain state.
+The default **Current instances** view includes transitions and records that
+need inspection. Choose **All workspaces** to include released or absent
+compute. Each row groups shared session bindings and shows the next eligible
+lifecycle milestone when known. Expand a row for full IDs, timestamps,
+deadlines and the applied policy revision. Refreshing reads manager metadata.
+
+The page edits the deployment's idle sleep switch, idle duration, sleep
+retention, provider lease, and archive timeout. Newly created instances use
+the saved revision. The earlier bounded pilot above remains a separate profile.
+
 ## The pool
 
 A controller (5s tick) keeps `POOL_SIZE` warm sandboxes. Pod label
