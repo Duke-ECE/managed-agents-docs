@@ -79,6 +79,14 @@ Users can edit sleep-when-idle, idle timeout, and sleep retention within the
 deployment's ranges. Changes apply to newly created sandboxes; existing
 sandboxes keep the policy revision they started with.
 
+The page and CLI read the complete owner projection through
+`GET /api/sandboxes/usage`, which the gateway builds from the manager's
+`ListOwnedSandboxes` RPC (proto `v0.14.0`). Chat/project titles and aggregate
+counts are added by the gateway; usage is not assembled from a paginated chat
+page and does not fan out per session. Owner usage requires shared workspace
+identity (`SANDBOX_WORKSPACE_SHARING=1`); status and policy remain available
+without it.
+
 The `admin` role is not a sandbox superuser. It only adds account/platform LLM
 access management and platform LLM provider management. Deployment-wide
 settings such as instance capacity, provider lease, archive timeout, quotas,

@@ -2,6 +2,28 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-12-29 — Local staging: Projects and owner-scoped Sandbox
+
+- The local staging lifecycle stack exposes **Projects** (`/workspaces`) as the
+  project/chat directory and an owner-scoped **Sandbox** page (`/sandboxes`) to
+  every signed-in user. Sandbox shows the user's own usage, current sandboxes,
+  and sleep/idle/retention policy; project links open Projects or Chat instead
+  of repeating an all-workspaces directory.
+- `sandbox.v3.ListOwnedSandboxes` (protos `v0.14.0`) backs the new
+  `GET /api/sandboxes/usage` endpoint. The gateway adds chat/project titles and
+  usage counts, and the web page and CLI no longer iterate chat sessions.
+  Owner usage requires shared workspace identity.
+- The administrator role is limited to account/platform LLM access and platform
+  LLM provider management. The previous browser-facing
+  `/api/admin/sandboxes` and `/api/admin/workspace-policy` routes were removed.
+- CLI sandbox commands are owner-scoped: `sandbox list` reads
+  `/api/sandboxes/usage`, `sandbox policy show/set` use
+  `/api/sandboxes/policy`, and the deployment-capacity/admin-inventory options
+  were removed. The TypeScript SDK is unchanged because it exposes session
+  operations only.
+- Local staging verification used separate admin and member accounts; their
+  credentials are local-only and are not committed.
+
 ## 2026-11-21 — Google sign-in and homepage source link
 
 - The web console keeps existing email/password sign-in and GitHub OAuth, with

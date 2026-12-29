@@ -27,6 +27,16 @@ recoverable via git history and the qoder-preview repo for when they
 return with real backends. Backend responses are snake_case protojson
 (`UseProtoNames`), matching the session.v1 proto field names.
 
+## The Sandbox page
+
+Projects is the project and chat directory. Sandbox is available to every
+signed-in user and is scoped to that user's own sandboxes. It reads complete
+owner usage from `GET /api/sandboxes/usage` (current sandboxes, file-save state,
+deadlines, active tasks, and counts) and the owner policy from
+`GET /api/sandboxes/policy`. Project links open Projects; the page does not
+duplicate the project directory or load every chat page. The TypeScript SDK
+remains focused on session operations.
+
 ## The LLM Access page
 
 Whitelist management (`team_members`): list/add/remove members, pick

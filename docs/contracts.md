@@ -4,7 +4,9 @@ All gRPC contracts live in
 [Duke-ECE/protos](https://github.com/Duke-ECE/protos) (buf v2). Generated
 Go code is committed (`gen/go/` — never hand-edit); consumers pin a
 semver git tag. The session sandbox contract described below is tagged
-[`v0.9.1`](https://github.com/Duke-ECE/protos/releases/tag/v0.9.1).
+[`v0.9.1`](https://github.com/Duke-ECE/protos/releases/tag/v0.9.1); the local
+workspace lifecycle/owner usage contract is tagged
+[`v0.14.0`](https://github.com/Duke-ECE/protos/releases/tag/v0.14.0).
 
 ## Packages
 
@@ -49,6 +51,19 @@ sandbox. Response: `exit_code`, `stdout`, `stderr`, `truncated`.
 runs a typed tool call in that workspace. `PutResource` and `GetResource`
 stream file uploads and downloads. The additive multi-edit request is
 available in `v0.9.1`.
+
+### `sandbox.v3` — WorkspaceLifecycleService (sandbox-manager, local lifecycle pilot)
+
+`BindSessionWorkspace`, `ListOwnedWorkspaces`, and `ListOwnedSandboxes` are
+gateway-only, owner-scoped operations. `ListOwnedSandboxes` (additive in
+`v0.14.0`) returns only the authenticated owner's workspace rows and session
+bindings for the Sandbox usage page; it is not a deployment inventory.
+`GetWorkspace`, the task/tool RPCs, and `RequestWorkspaceAction` operate on
+an owned session/workspace scope. `GetWorkspacePolicy` and
+`UpdateWorkspacePolicy` are actor-scoped user policy calls; the manager overlays
+deployment-owned fields from its configuration. The revision, rollback, and
+deployment-inventory RPCs remain operator-only. The gateway's owner usage
+response adds chat/project titles and aggregate counts.
 
 ## Versioning rules
 

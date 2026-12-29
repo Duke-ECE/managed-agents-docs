@@ -20,6 +20,12 @@ internal behavior and service configuration.
 | DELETE | `/api/sessions/:id` | yes | End session (session-manager first, runtime best-effort) |
 | POST | `/api/sessions/:id/messages` | yes | Chat turn, SSE stream |
 | GET | `/api/sessions/:id/messages` | yes | Transcript from session-manager |
+| GET | `/api/workspaces` | yes | Owner workspace directory for the project picker |
+| GET | `/api/sandboxes/usage` | yes | Owner-scoped sandbox usage and counts (requires shared workspace mode) |
+| GET/PUT | `/api/sandboxes/policy` | yes | Owner-scoped user policy; deployment-owned fields stay manager configuration |
+| GET | `/api/sessions/:id/workspace` | yes | Owner-scoped workspace state for a chat session |
+| POST | `/api/sessions/:id/workspace/actions` | yes | Owner-scoped pause/resume/release action |
+| GET | `/api/sessions/:id/workspace/operations/:op` | yes | Owner-scoped lifecycle operation status |
 | GET/POST/DELETE | `/api/admin/members` | admin | Whitelist CRUD (DELETE takes `/:email`) |
 
 Auth: Supabase JWT verified via JWKS
@@ -38,6 +44,11 @@ User-supplied keys always pass. Members with `role='admin'` manage the
 whitelist via `/api/admin/members`; the `internal/access/` slice owns
 the rules, `internal/infrastructure/teammembers/` is the PostgREST
 adapter. Open mode disables the gate.
+
+The administrator role is limited to account/platform LLM access and platform
+LLM provider management. It does not add Sandbox usage, user-policy, project,
+or chat permissions; those routes remain owner-scoped for every signed-in
+user, including administrators.
 
 The web console retains email/password sign-in for existing accounts and offers
 GitHub and Google OAuth. Google OAuth is enabled in Supabase and deployed in the frontend.
