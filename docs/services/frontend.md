@@ -67,6 +67,9 @@ ChatGPT-style: a left sidebar fed by the real `GET /api/sessions`
 - Tool calls and results appear before the final answer in expandable rows
   and remain visible when the transcript is reopened. Token usage appears
   on completion.
+- The first tool call of a session shows a dedicated "Starting sandbox"
+  animation in the assistant status and tool row until the first tool result
+  arrives; other waits keep the normal thinking and running indicators.
 
 ## Find a session
 
