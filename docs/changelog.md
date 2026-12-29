@@ -2,6 +2,34 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-12-29 — Chat workspace UI, execution steps, and project names
+
+- The chat page now uses an icon navigation rail, a session title in the top
+  header, a resizable chat list, and Agent/Project controls in the composer
+  footer. The chat list groups project-bound chats under **Projects** and
+  ungrouped chats under **Recents**; projects start collapsed, search expands
+  matching groups, and single-chat projects stay under Projects. Project
+  membership comes from the owner usage projection and falls back to the flat
+  list only when shared workspace identity is unavailable.
+- Project display names are now independent owner-scoped data. The gateway
+  stores them in `workspace_titles` (migration
+  `20261229233500_workspace_titles.sql`) and exposes
+  `PATCH /api/workspaces/:id/title`; renaming a project does not rename its
+  chats. Both project and chat names can be edited in Chat and in the Projects
+  page. Project grouping uses a per-owner browser cache so the sidebar does not
+  flash flat while the usage projection loads.
+- `sandbox-manager` loads owned workspace state concurrently with a bounded
+  worker pool, reducing local `/api/sandboxes/usage` latency from about five
+  seconds to about two seconds for the test owner after warm-up.
+- Consecutive tool calls render as expandable **Execution steps** with argument
+  and output detail plus running/failed/success status. Existing chats expose a
+  read-only **Context** dialog for the active agent, model, provider, tools,
+  project, and current system prompt. A composer-adjacent status line covers
+  generating, starting sandbox, tool progress, interrupted turns, and the last
+  turn's token usage; token counts are no longer repeated inside assistant
+  messages. System prompt and config transcript records remain hidden from chat
+  content.
+
 ## 2026-12-29 — Local staging: Projects and owner-scoped Sandbox
 
 - The local staging lifecycle stack exposes **Projects** (`/workspaces`) as the

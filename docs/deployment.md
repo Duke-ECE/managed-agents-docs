@@ -71,8 +71,13 @@ Project `managed_agents` (Canada Central). Used for:
   by the backend; the CLI is linked in `managed-agents-backend` and
   `session-manager`.
 - **Postgres** — `llm_providers`, `agent_sessions`, `agent_messages`,
+  and the gateway's owner-scoped `workspace_titles` (project display names),
   all RLS-locked to the service role. Services reach it via PostgREST
   with a dedicated secret API key.
+
+Project renaming requires the
+`20261229233500_workspace_titles.sql` migration from
+`managed-agents-backend/supabase/migrations/`.
 
 Migrations live per-repo under `supabase/migrations/` with **timestamped
 versions** (`YYYYMMDDHHMMSS_name.sql`) — plain counters collide across

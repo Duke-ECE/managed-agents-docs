@@ -51,8 +51,10 @@ owner-scoped for administrators and ordinary users alike.
 
 ## The chat page
 
-ChatGPT-style: a left sidebar fed by the real `GET /api/sessions`
-(new/select/end a session) plus `/chat` → `/chat/:id` routing.
+ChatGPT-style: the app navigation collapses to an icon rail on chat routes,
+the open session title lives in the top header, and a resizable chat list
+sits beside the conversation. Chat is reached through `/chat` →
+`/chat/:id` routing.
 
 - Sessions + SSE via `src/lib/chat-api.ts` (manual SSE parsing over
   `fetch` — EventSource can't POST). Every request carries the Supabase
@@ -62,14 +64,36 @@ ChatGPT-style: a left sidebar fed by the real `GET /api/sessions`
   transcript (`GET /api/sessions/:id/messages`) and continues streaming
   into the same view, so a refresh restores the conversation. 410
   (ended), 404 and 403 get dedicated banners.
-- Choose an agent when starting a conversation. Provider and model settings
-  come from that agent's template.
-- Tool calls and results appear before the final answer in expandable rows
-  and remain visible when the transcript is reopened. Token usage appears
-  on completion.
-- The first tool call of a session shows a dedicated "Starting sandbox"
-  animation in the assistant status and tool row until the first tool result
-  arrives; other waits keep the normal thinking and running indicators.
+- The chat list comes from `GET /api/sessions`. Project-bound chats group
+  under **Projects** and other chats under **Recents**. Every project is
+  listed, including projects with a single chat; projects start collapsed
+  and toggle in place, and a search expands matching groups. Membership comes
+  from the owner usage projection (`GET /api/sandboxes/usage`) and is cached
+  per owner in the browser. While it loads the list shows a skeleton; when
+  shared workspace identity is unavailable the list stays flat.
+- Chat titles and project names are editable independently. Project names are
+  owner-scoped display names stored through
+  `PATCH /api/workspaces/:id/title` and can be changed in the chat list or
+  the Projects page; renaming a project does not change its chats. The chat
+  list divider supports pointer drag, keyboard adjustment, and double-click
+  reset, and remembers its width per browser.
+- Choose an agent and project in the composer footer. A new chat shows
+  selectable Agent and Project controls; an existing chat shows the fixed
+  Agent and Project chips with project actions. The **Context** button opens
+  a read-only dialog with the chat identity, active agent/model/provider,
+  tools, linked project, and the current agent template's system prompt.
+- Consecutive tool calls and results appear before the final answer as one
+  expandable **Execution steps** group. The compact summary lists the tool
+  names, argument summaries, and running/failed/success states; expanding
+  shows full arguments and output. System prompt and config transcript
+  records remain hidden from the chat content.
+- A compact status line above the composer covers response generation,
+  starting sandbox, running tool steps, interrupted turns that were not
+  saved, and the last turn's input/output token counts. Assistant messages no
+  longer repeat token usage inline. The first tool call of a session keeps
+  the dedicated "Starting sandbox" animation in the assistant status and
+  tool row until the first tool result arrives; other waits keep the normal
+  thinking and running indicators.
 
 ## Find a session
 

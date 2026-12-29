@@ -20,13 +20,23 @@ internal behavior and service configuration.
 | DELETE | `/api/sessions/:id` | yes | End session (session-manager first, runtime best-effort) |
 | POST | `/api/sessions/:id/messages` | yes | Chat turn, SSE stream |
 | GET | `/api/sessions/:id/messages` | yes | Transcript from session-manager |
+| PATCH | `/api/sessions/:id/title` | yes | Rename an owned chat (session-manager owner path) |
 | GET | `/api/workspaces` | yes | Owner workspace directory for the project picker |
+| PATCH | `/api/workspaces/:id/title` | yes | Rename an owned project's display name; `204` success, `404` for a non-owned workspace |
 | GET | `/api/sandboxes/usage` | yes | Owner-scoped sandbox usage and counts (requires shared workspace mode) |
 | GET/PUT | `/api/sandboxes/policy` | yes | Owner-scoped user policy; deployment-owned fields stay manager configuration |
 | GET | `/api/sessions/:id/workspace` | yes | Owner-scoped workspace state for a chat session |
 | POST | `/api/sessions/:id/workspace/actions` | yes | Owner-scoped pause/resume/release action |
 | GET | `/api/sessions/:id/workspace/operations/:op` | yes | Owner-scoped lifecycle operation status |
 | GET/POST/DELETE | `/api/admin/members` | admin | Whitelist CRUD (DELETE takes `/:email`) |
+
+Project display names are independent of workspace identity and chat titles.
+The gateway stores owner-scoped overrides in the RLS-locked `workspace_titles`
+table keyed by owner and workspace id; `GET /api/workspaces` and
+`GET /api/sandboxes/usage` apply them, while session titles remain owned by
+session-manager. Deploy
+`20261229233500_workspace_titles.sql` before enabling project renaming. API
+keys cannot call the `/api/workspaces` routes.
 
 Auth: Supabase JWT verified via JWKS
 (`<SUPABASE_URL>/auth/v1/.well-known/jwks.json`); the JWT `sub` becomes
