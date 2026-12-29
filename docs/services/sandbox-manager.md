@@ -65,11 +65,12 @@ billable, disabled in normal tests and CI, and must not retry creates blindly.
 
 ### Lifecycle administration in local Compose
 
-The opt-in lifecycle stack exposes **Sandbox** in the PolyAgent sidebar to
+The opt-in lifecycle stack exposes **Workspaces** in the PolyAgent sidebar to
 signed-in users. Users can browse workspaces linked to their chats, check
-status, and follow links back to linked chats. Administrators see a
-deployment-wide inventory and policy editor. The inventory shows the manager's
-recorded instances and separates running, sleeping, transitioning, and uncertain state.
+runtime and file status, and start a chat in an existing workspace.
+Administrators can open **Sandbox** to inspect deployment-wide instances and
+edit lifecycle policy. The inventory separates running, sleeping,
+transitioning, and uncertain state.
 The default **Current instances** view includes transitions and records that
 need inspection. Choose **All workspaces** to include released or absent
 compute. Each row groups shared session bindings and shows the next eligible
