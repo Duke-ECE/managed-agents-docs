@@ -83,10 +83,12 @@ sits beside the conversation. Chat is reached through `/chat` →
   a read-only dialog with the chat identity, active agent/model/provider,
   tools, linked project, and the current agent template's system prompt.
 - Consecutive tool calls and results appear before the final answer as one
-  expandable **Execution steps** group. The compact summary lists the tool
-  names, argument summaries, and running/failed/success states; expanding
-  shows full arguments and output. System prompt and config transcript
-  records remain hidden from the chat content.
+  two-level **Execution steps** group. The outer control reveals the step
+  rows, which list each tool, its argument summary, and running/failed/success
+  state; each row expands independently to show full arguments and output.
+  Write/edit steps include the full file content in their arguments, and a
+  fully successful group is marked **Completed**. System prompt and config
+  transcript records remain hidden from the chat content.
 - A compact status line above the composer covers response generation,
   starting sandbox, running tool steps, interrupted turns that were not
   saved, and the last turn's input/output token counts. Assistant messages no

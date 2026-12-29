@@ -21,14 +21,16 @@ All notable changes to PolyAgent are documented here.
 - `sandbox-manager` loads owned workspace state concurrently with a bounded
   worker pool, reducing local `/api/sandboxes/usage` latency from about five
   seconds to about two seconds for the test owner after warm-up.
-- Consecutive tool calls render as expandable **Execution steps** with argument
-  and output detail plus running/failed/success status. Existing chats expose a
-  read-only **Context** dialog for the active agent, model, provider, tools,
-  project, and current system prompt. A composer-adjacent status line covers
-  generating, starting sandbox, tool progress, interrupted turns, and the last
-  turn's token usage; token counts are no longer repeated inside assistant
-  messages. System prompt and config transcript records remain hidden from chat
-  content.
+- Consecutive tool calls render as a two-level **Execution steps** group: the
+  outer control reveals the step rows, and each row expands independently for
+  full arguments (including written file content) and output, with
+  running/failed/success status and a **Completed** summary for fully successful
+  groups. Existing chats expose a read-only **Context** dialog for the active
+  agent, model, provider, tools, project, and current system prompt. A
+  composer-adjacent status line covers generating, starting sandbox, tool
+  progress, interrupted turns, and the last turn's token usage; token counts
+  are no longer repeated inside assistant messages. System prompt and config
+  transcript records remain hidden from chat content.
 
 ## 2026-12-29 — Local staging: Projects and owner-scoped Sandbox
 
