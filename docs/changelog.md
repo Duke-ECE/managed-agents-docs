@@ -23,6 +23,11 @@ All notable changes to PolyAgent are documented here.
   operations only.
 - Local staging verification used separate admin and member accounts; their
   credentials are local-only and are not committed.
+- Alibaba sandboxes allow outbound Internet access by default. Deployments can
+  set `ALI_SANDBOX_INTERNET_ACCESS=0` to disable it for new instances.
+- The chat view shows a dedicated "Starting sandbox" animation while the first
+  tool call of a session starts its sandbox, instead of the generic thinking
+  spinner.
 
 ## 2026-11-21 — Google sign-in and homepage source link
 

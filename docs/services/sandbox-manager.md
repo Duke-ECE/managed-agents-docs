@@ -38,16 +38,18 @@ hostnames; a shared E2B gateway override failed live initialization.
 It requires `POLYAGENT_ALI_SANDBOX` (manager-only API key), `ALI_SANDBOX_OWNER`
 (stable deployment label), `ALI_SANDBOX_TEMPLATE_ID`, and a distinct
 `SANDBOX_SERVICE_TOKEN`. `ALI_SANDBOX_REGION` defaults to `cn-hangzhou`.
+New sandboxes allow outbound Internet access by default; set
+`ALI_SANDBOX_INTERNET_ACCESS=0` to disable it.
 All RPCs require `authorization: Bearer <SANDBOX_SERVICE_TOKEN>`; keep the
 plaintext gRPC listener private and do not publish its host port.
 
 The bounded pilot allows one concurrent instance per manager replica, requests
 a 300-second instance timeout, caps commands at 30 seconds, and does not prewarm,
-renew or resume instances. API creation requests disable Internet access and
-inject no database/model credentials. Network enforcement still needs cloud
-acceptance. An uncertain create blocks additional creates. Failed initialization
-or uncertain command execution attempts deletion; TTL remains the fallback.
-These limits are not a monetary spending cap.
+renew or resume instances. API creation requests can allow Internet access
+(deployment-controlled through `ALI_SANDBOX_INTERNET_ACCESS`, default enabled)
+and inject no database/model credentials. An uncertain create blocks additional
+creates. Failed initialization or uncertain command execution attempts deletion;
+TTL remains the fallback. These limits are not a monetary spending cap.
 
 Because SDK reconnect can renew an instance, this pilot only uses handles created
 by the running process. Untracked owned instances block startup after restart
