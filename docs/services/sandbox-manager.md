@@ -81,6 +81,11 @@ Administrators can edit the deployment's idle sleep switch, idle duration, sleep
 retention, provider lease, and archive timeout. Newly created instances use
 the saved revision. The earlier bounded pilot above remains a separate profile.
 
+The deployment instance limit defaults to **Unlimited**. Administrators can
+set a finite limit that counts creating, running, and sleeping instances.
+Changing the limit affects new allocations. Each workspace keeps its own
+instance identity and lifecycle.
+
 ## The pool
 
 A controller (5s tick) keeps `POOL_SIZE` warm sandboxes. Pod label
