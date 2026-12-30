@@ -78,8 +78,11 @@ sits beside the conversation. Chat is reached through `/chat` →
   list divider supports pointer drag, keyboard adjustment, and double-click
   reset, and remembers its width per browser. Chat rows do not display a
   relative timestamp inline; hovering the row shows it in the tooltip. Each
-  project row exposes a **New chat in this project** action beside rename,
-  which opens a new chat with that project preselected.
+  chat row keeps rename directly on hover and collects **End chat** and
+  **Delete permanently** under a three-dot menu (outside-click and Escape
+  dismiss, with delete still behind a confirmation dialog). Each project row
+  exposes a **New chat in this project** action beside rename, which opens a
+  new chat with that project preselected.
 - Choose an agent and project in the composer footer. A new chat shows
   selectable Agent and Project controls; an existing chat shows the fixed
   Agent and Project chips with project actions. The **Context** button opens
