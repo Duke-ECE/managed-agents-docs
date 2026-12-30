@@ -79,6 +79,11 @@ Project renaming requires the
 `20261229233500_workspace_titles.sql` migration from
 `managed-agents-backend/supabase/migrations/`.
 
+The Admin → LLM Access title-generation provider requires
+`20261230051500_llm_provider_purpose.sql` from the same migrations directory.
+Apply it before deploying backend code that resolves `purpose='chat'` and
+`purpose='title'` rows; existing provider rows are preserved as chat providers.
+
 Migrations live per-repo under `supabase/migrations/` with **timestamped
 versions** (`YYYYMMDDHHMMSS_name.sql`) — plain counters collide across
 repos and `db push` silently skips the loser.

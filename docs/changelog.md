@@ -2,6 +2,27 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-12-30 — Title-generation LLM provider
+
+- `llm_providers` rows now carry a `purpose` (`chat` or `title`), with the
+  existing platform chat provider preserved as `purpose='chat'`.
+  `20261230051500_llm_provider_purpose.sql` adds the column and a unique
+  active-per-purpose index; the title provider is stored with
+  `is_default=false` and is selected by purpose, so older backend queries
+  cannot mistake it for the chat default.
+- Admin → LLM Access can add, update, and remove an optional **Title
+  generation provider** (Base URL, model, write-only API key). The API key is
+  never returned to the browser; an empty key on update keeps the stored key.
+- The gateway resolves that provider for new and resumed sessions and sends it
+  separately as `title_llm` in runtime `CreateSession` (protos `v0.16.0`).
+  The runtime uses it only for automatic chat titles; chat replies and the
+  frozen session configuration stay on the session's own model. When the title
+  provider is unset or its fetch fails, titles continue to use the session
+  model.
+- The title provider receives only the user message used to generate the
+  title, not the rest of the conversation, and its configuration never enters
+  transcript or model context.
+
 ## 2026-12-30 — Consistent console dropdowns
 
 - Console dropdowns now use a shared Radix-based `Select` instead of the

@@ -61,11 +61,12 @@ The backend verifies it against the Supabase JWKS endpoint; the JWT
 1. Frontend `POST /api/sessions` (optionally with an `llm` config).
 2. Backend resolves the LLM config: user-supplied key wins; otherwise it
    reads the default provider from Supabase `llm_providers`
-   (server-side only, 5-minute cache).
+   (server-side only, 5-minute cache). It also resolves the optional
+   title-generation provider for this session.
 3. Backend → session-manager `CreateSession(user_id, llm_model)` →
    durable row + `sess-<hex>` id. Failure here is a 502 — the platform
    never silently creates untracked sessions.
-4. Backend → agent-runtime `CreateSession(user_id, llm, session_id)` →
+4. Backend → agent-runtime `CreateSession(user_id, llm, title_llm, session_id)` →
    the runtime adopts the session-manager's id and starts an in-memory
    pi agent.
 
@@ -103,7 +104,7 @@ Frontend `GET /api/sessions/:id/messages` → backend → session-manager
 
 | Table | Owner | Contents |
 |-------|-------|----------|
-| `llm_providers` | backend | Platform LLM providers; exactly one `is_default` |
+| `llm_providers` | backend | Platform LLM providers selected by `purpose`: the active `chat` default and the optional `title` provider (never the chat default) |
 | `agent_sessions` | session-manager | Session records: id, owner, status, model, timestamps |
 | `agent_messages` | session-manager | Ordered turns: role (user/assistant/tool_call/tool_result) + JSON content |
 

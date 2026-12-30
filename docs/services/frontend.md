@@ -45,6 +45,14 @@ the backend enforces admin regardless. Whitelisted members may use the
 platform-default LLM provider; everyone else must configure their own
 key in a private agent template.
 
+The same page has an optional **Title generation provider** form: Base URL,
+model, and a write-only API key. Saving it makes automatic chat titles use
+that provider; chat replies still use each chat's own model. An existing key
+is shown only as stored (the field stays blank to keep it), and the provider
+can be removed to restore the chat-model title fallback. This setting is
+separate from the platform chat default and is useful when titles should use
+a smaller or differently provisioned model.
+
 The administrator role exists for account and platform LLM provider management.
 It does not unlock Projects, chats, sandboxes, or sandbox policy: those remain
 owner-scoped for administrators and ordinary users alike.

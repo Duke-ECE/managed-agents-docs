@@ -2,7 +2,8 @@
 
 Go 1.25 + Gin. The thin HTTP→gRPC proxy: browser traffic (JSON + SSE)
 becomes `session.v1.SessionService` and `runtime.v1.AgentService` calls.
-Also owns auth and the platform default LLM provider.
+Also owns auth, the platform default chat LLM provider, and the optional
+title-generation provider.
 
 Application developers should start with the [Developer Guide](../developers/)
 and [API guide](../developers/api-guide). This page describes the backend's
@@ -31,6 +32,7 @@ internal behavior and service configuration.
 | POST | `/api/sessions/:id/workspace/actions` | yes | Owner-scoped pause/resume/release action |
 | GET | `/api/sessions/:id/workspace/operations/:op` | yes | Owner-scoped lifecycle operation status |
 | GET/POST/DELETE | `/api/admin/members` | admin | Whitelist CRUD (DELETE takes `/:email`) |
+| GET/PUT/DELETE | `/api/admin/llm-providers/title` | admin | Read, save, or remove the optional title-generation provider; the API key is write-only |
 
 Project display names are independent of workspace identity and chat titles.
 The gateway stores owner-scoped overrides in the RLS-locked `workspace_titles`
@@ -95,11 +97,32 @@ mid-stream `NOT_FOUND` stays fatal. Domain errors gained
 
 ## Default LLM provider
 
-`internal/provider` reads the `is_default` row from the Supabase
-`llm_providers` table via PostgREST (service key, 5-minute cache, errors
+`internal/infrastructure/llmprovider` reads the active `purpose='chat'` row
+from the Supabase `llm_providers` table via PostgREST (service key, 5-minute
+cache, errors
 not cached). When a session is created **without** a user API key, the
 default config is injected into the runtime call. The key never reaches
 the browser; the table is RLS-locked to the service role.
+
+## Title-generation provider
+
+`llm_providers` rows carry a `purpose` (`chat` or `title`), with the
+`20261230051500_llm_provider_purpose.sql` migration preserving existing rows
+as chat providers. The optional title provider is the `purpose='title'` row
+(stored with `is_default=false`, so it can never become the chat default),
+configured from Admin → LLM Access. `GET`, `PUT`, and `DELETE
+/api/admin/llm-providers/title` are admin-only; reads return `base_url`,
+`model`, `configured`, and `has_api_key` but never the API key. Creating a
+provider requires a key; updating one with an empty key preserves the stored
+key, and removing it restores the session-model fallback.
+
+For each new or resumed session, the backend resolves the title provider and
+sends it separately as `title_llm` in the runtime `CreateSession` request.
+The runtime uses it only for the automatic chat title; the chat reply, frozen
+session config, and transcript remain on the session's own model. When the
+title provider is unset, incomplete, or its fetch fails, the runtime keeps
+using the session model for titles. The provider receives only the user
+message used to generate the title, not the rest of the conversation.
 
 ## Environment
 
