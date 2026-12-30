@@ -52,8 +52,8 @@ attempt the read.
 The runtime records the instruction state as a `role: "instructions"`
 transcript record when it changes, and the model-facing tool declarations
 (name, description, parameter JSON Schema) as a `role: "tools"` record when
-they change. These context records are consumed by the web Context dialog; they
-are not chat content.
+they change. These context records are consumed by the web turn process and
+Trajectory view; they are not chat content.
 
 ## Hydration
 

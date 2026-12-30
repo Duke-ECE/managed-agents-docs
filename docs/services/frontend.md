@@ -87,35 +87,38 @@ sits beside the conversation. Chat is reached through `/chat` →
   shows its `ended` badge inline on the title row.
 - Choose an agent and project in the composer footer. A new chat shows
   selectable Agent and Project controls; an existing chat shows the fixed
-  Agent and Project chips with project actions. The **Context** button opens
-  a read-only dialog with the chat identity, active agent/model/provider,
-  linked project, and the context actually recorded in the session transcript:
-  system prompt(s), frozen model configuration (API keys are never shown),
-  workspace instruction files, and the model-facing tool definitions. The
-  current agent template's prompt is a clearly labeled fallback when no prompt
-  was recorded. When the workspace has a root `AGENTS.md`, the dialog shows
-  it as **Injected** with its content; otherwise it shows the recorded
-  **Not found** / **Workspace read unavailable** / **Empty file** state. Tool
-  definitions list each recorded tool with its description and parameter JSON
-  Schema. On desktop the dialog uses a wider panel and scrolls only vertically;
-  long values wrap or truncate inside it without a horizontal scrollbar.
+  Agent and Project chips with project actions. There is no separate Context
+  dialog. Each completed Chat turn shows a **Completed in …** process
+  disclosure (the latest turn opens expanded by default) that lists the
+  cumulative context actually injected for that turn: recorded system prompt,
+  frozen model configuration (API keys are never shown), workspace instruction
+  state and content, model-facing tool definitions with descriptions and
+  parameter JSON Schema, and other recorded context. Only recorded context is
+  shown; the agent template prompt is not used as a fallback. When the
+  workspace has a root `AGENTS.md`, the process shows **Injected** with its
+  content; otherwise it shows the recorded **Not found** / **Workspace read
+  unavailable** / **Empty file** state. Live turns attach the persisted context
+  after the turn completes; truncated transcript windows backfill context
+  without changing the loaded message window.
 - Consecutive tool calls and results appear before the final answer as one
   two-level **Execution steps** group. The outer control reveals the step
   rows, which list each tool, its argument summary, and running/failed/success
   state; each row expands independently to show full arguments and output.
   Write/edit steps include the full file content in their arguments, and a
-  fully successful group is marked with its measured **Completed in …**
-  duration. The group header summarizes ranked tool categories, for example
-  "Ran 2 commands and updated 1 file", and each expanded row shows its measured
-  call-to-result time. System prompt and config transcript records remain
-  hidden from the chat content.
+  fully successful legacy group keeps a **Completed** fallback when its turn has
+  no measurable duration. The group header summarizes ranked tool categories,
+  for example "Ran 2 commands and updated 1 file", and each expanded row shows
+  its measured call-to-result time. System prompt, config, instruction, and
+  tool-definition records remain out of the chat message text and surface in
+  the turn process and Trajectory instead.
 - Existing sessions show **Chat / Trajectory** tabs in the session header. The
   selected view is in the URL (`?view=trajectory`; Chat is the default) so a
   refresh or shared link opens the same view. The read-only **Trajectory** view
   loads the full durable transcript and lists every saved turn with its user
-  prompt, assistant reply, tool steps, completion duration when measurable, and
-  token usage; a Refresh action reloads the recorded turns. In-flight turns are
-  not persisted and appear only after they are saved. The composer remains
+  prompt, injected context, assistant reply, tool steps, completion duration
+  when measurable, and token usage; a Refresh action reloads the recorded
+  turns. In-flight turns are not persisted and appear only after they are
+  saved. The composer remains
   available, and sending from Trajectory returns to Chat. Durations come from
   preserved per-event timestamps and are omitted for older transcripts whose
   records share one append time. Selecting another chat from the sidebar while
