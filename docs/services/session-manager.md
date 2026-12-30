@@ -27,6 +27,9 @@ content jsonb, created_at)`. Both RLS-enabled with **no policies** — only
 the service role can read or write, and only this service (and the
 backend) holds that key. `AppendMessages` also bumps `last_active`, so
 `ListSessions` ordering is meaningful.
+`AppendTurn` preserves a valid RFC 3339 `created_at` supplied on each
+`TurnMessage`; absent or malformed values keep the database's append-time
+default, so older callers and invalid input do not fail the append.
 
 ## Environment
 

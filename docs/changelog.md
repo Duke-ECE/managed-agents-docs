@@ -2,6 +2,27 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-12-29 — Chat timing, trajectory, and recorded context
+
+- Completed turns now preserve real event times: `agent-runtime` stamps the
+  system/config/user records with the request start and the assistant record
+  with completion, tool call/result records keep their execution times, and
+  `session-manager` stores valid caller-supplied `created_at` values while
+  keeping its default for missing or malformed input. Older transcripts that
+  share one append time remain readable and simply omit a duration.
+- The chat view shows **Completed in …** for a completed turn and a measured
+  call-to-result time for each expanded tool step. Execution step headers are
+  summarized from ranked tool categories, such as "Ran 2 commands and updated
+  1 file", while retaining failed-step markers. A new read-only **Trajectory**
+  dialog lists every saved turn with its prompt, reply, tool steps, timing,
+  and token usage.
+- The **Context** dialog now reads the session transcript and shows the system
+  prompt and frozen model configuration actually recorded for the session, with
+  the current agent template prompt marked as a fallback when nothing was
+  recorded. API keys are never displayed. The dialog states when no workspace
+  instruction files (such as AGENTS.md) are recorded; PolyAgent does not
+  currently inject them into a session.
+
 ## 2026-12-29 — Chat workspace UI, execution steps, and project names
 
 - The chat page now uses an icon navigation rail, a session title in the top

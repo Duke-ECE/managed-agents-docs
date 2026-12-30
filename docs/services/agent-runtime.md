@@ -30,6 +30,11 @@ After each **completed** Chat turn, `SessionClient`
 and tool events (`x-service-token` metadata). Fire-and-log: failures
 warn but never fail or delay the chat. Errored/aborted turns and client
 disconnects skip the append. Disabled when `SESSION_MANAGER_ADDR` is unset.
+Completed turns also record the current system prompt (when it changes) and
+the frozen LLM configuration as `system` and `config` transcript records.
+Each record carries an RFC 3339 event time: the system/config/user records use
+the request start, the assistant record uses turn completion, and tool
+call/result records use their execution start and completion.
 
 ## Hydration
 

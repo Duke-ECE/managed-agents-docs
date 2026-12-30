@@ -81,14 +81,29 @@ sits beside the conversation. Chat is reached through `/chat` →
   selectable Agent and Project controls; an existing chat shows the fixed
   Agent and Project chips with project actions. The **Context** button opens
   a read-only dialog with the chat identity, active agent/model/provider,
-  tools, linked project, and the current agent template's system prompt.
+  tools, linked project, and the context actually recorded in the session
+  transcript: system prompt(s), frozen model configuration (API keys are never
+  shown), and any recorded workspace instruction context. The current agent
+  template's prompt is a clearly labeled fallback when no prompt was
+  recorded. The dialog reports when no workspace instruction files such as
+  AGENTS.md are recorded; PolyAgent does not currently inject them into a
+  session.
 - Consecutive tool calls and results appear before the final answer as one
   two-level **Execution steps** group. The outer control reveals the step
   rows, which list each tool, its argument summary, and running/failed/success
   state; each row expands independently to show full arguments and output.
   Write/edit steps include the full file content in their arguments, and a
-  fully successful group is marked **Completed**. System prompt and config
-  transcript records remain hidden from the chat content.
+  fully successful group is marked with its measured **Completed in …**
+  duration. The group header summarizes ranked tool categories, for example
+  "Ran 2 commands and updated 1 file", and each expanded row shows its measured
+  call-to-result time. System prompt and config transcript records remain
+  hidden from the chat content.
+- The **Trajectory** button opens a read-only dialog that loads the full
+  durable transcript and lists every saved turn with its user prompt,
+  assistant reply, tool steps, completion duration when measurable, and token
+  usage. In-flight turns are not persisted and appear only after they are
+  saved. Durations come from preserved per-event timestamps and are omitted
+  for older transcripts whose records share one append time.
 - A compact status line above the composer covers response generation,
   starting sandbox, running tool steps, interrupted turns that were not
   saved, and the last turn's input/output token counts. Assistant messages no
