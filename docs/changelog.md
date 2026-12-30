@@ -18,17 +18,19 @@ All notable changes to PolyAgent are documented here.
   `?view=trajectory`); the read-only **Trajectory** view lists every saved turn
   with its prompt, reply, tool steps, timing, and token usage, has a Refresh
   action, and leaves the composer available for sending back in Chat.
-- Each completed Chat turn now shows the context actually injected for that
+- Each completed Chat turn now shows only the context newly recorded for that
   turn inside its **Completed in …** process disclosure (latest turn open by
-  default): recorded system prompt, frozen model configuration, workspace
-  instruction state and content, and model-facing tool definitions with
-  descriptions and parameter JSON Schema. The separate Context button and
-  dialog are removed; the **Trajectory** view shows the same per-turn injected
-  context. API keys are never displayed and unrecorded template prompts are not
-  shown as fallbacks. When the sandbox workspace contains a root `AGENTS.md`,
-  the runtime reads it inside the turn's workspace task lease and injects it
-  into each model request (64 KiB cap). A missing file is recorded as Not found
-  rather than fencing the turn.
+  default): a system prompt, frozen model configuration, or tool definitions
+  appear when first recorded or changed, and actual injected context entries
+  (such as a root `AGENTS.md`) appear under **Context injection**. Unchanged
+  base context is not repeated on later turns; when nothing new is recorded the
+  process is a plain completed line. The separate Context button and dialog are
+  removed; the **Trajectory** view shows the same per-turn records. API keys
+  are never displayed and unrecorded template prompts are not shown as
+  fallbacks. When the sandbox workspace contains a root `AGENTS.md`, the runtime
+  reads it inside the turn's workspace task lease and injects it into each
+  model request (64 KiB cap). Missing or unavailable reads are not shown as
+  injected context and no longer fence the turn.
 
 ## 2026-12-29 — Chat workspace UI, execution steps, and project names
 

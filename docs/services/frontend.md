@@ -89,17 +89,18 @@ sits beside the conversation. Chat is reached through `/chat` →
   selectable Agent and Project controls; an existing chat shows the fixed
   Agent and Project chips with project actions. There is no separate Context
   dialog. Each completed Chat turn shows a **Completed in …** process
-  disclosure (the latest turn opens expanded by default) that lists the
-  cumulative context actually injected for that turn: recorded system prompt,
-  frozen model configuration (API keys are never shown), workspace instruction
-  state and content, model-facing tool definitions with descriptions and
-  parameter JSON Schema, and other recorded context. Only recorded context is
-  shown; the agent template prompt is not used as a fallback. When the
-  workspace has a root `AGENTS.md`, the process shows **Injected** with its
-  content; otherwise it shows the recorded **Not found** / **Workspace read
-  unavailable** / **Empty file** state. Live turns attach the persisted context
-  after the turn completes; truncated transcript windows backfill context
-  without changing the loaded message window.
+  disclosure (the latest turn opens expanded by default, or is a static
+  **Completed in …** line when nothing new was injected). It lists only context
+  newly recorded for that turn: a system prompt, frozen model configuration
+  (API keys are never shown), tool definitions with descriptions and parameter
+  JSON Schema, or context entries are shown on the turn they were first
+  recorded or changed, and unchanged records are not repeated. Actual injected
+  context entries (for example a root `AGENTS.md`) appear under a **Context
+  injection** label; missing or unavailable reads are not shown as injected.
+  Only recorded context is shown and the agent template prompt is not used as
+  a fallback. Live turns attach the persisted records after the turn completes;
+  truncated transcript windows backfill per-turn records without changing the
+  loaded message window.
 - Consecutive tool calls and results appear before the final answer as one
   two-level **Execution steps** group. The outer control reveals the step
   rows, which list each tool, its argument summary, and running/failed/success
