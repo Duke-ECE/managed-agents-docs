@@ -95,7 +95,8 @@ sits beside the conversation. Chat is reached through `/chat` →
   it as **Injected** with its content; otherwise it shows the recorded
   **Not found** / **Workspace read unavailable** / **Empty file** state. Tool
   definitions list each recorded tool with its description and parameter JSON
-  Schema.
+  Schema. On desktop the dialog uses a wider panel and scrolls only vertically;
+  long values wrap or truncate inside it without a horizontal scrollbar.
 - Consecutive tool calls and results appear before the final answer as one
   two-level **Execution steps** group. The outer control reveals the step
   rows, which list each tool, its argument summary, and running/failed/success
