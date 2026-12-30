@@ -19,6 +19,11 @@ All notable changes to PolyAgent are documented here.
   are available. The sandbox manager independently rejects write, edit, and
   command requests carrying `permission_mode=read-only`. The permission
   contract is additive in protos `v0.15.1`.
+- The CLI exposes the same preset through `sessions create --permission`,
+  `chat --permission` when it creates a session, `sessions list` (the
+  `PERMISSION` column), `sessions info`, and
+  `sessions permission <id> <mode>`. Unknown modes and `--permission` with an
+  existing `--session` are rejected.
 
 ## 2026-12-29 — Chat timing, trajectory, and recorded context
 
