@@ -12,13 +12,12 @@ All notable changes to PolyAgent are documented here.
   cannot mistake it for the chat default.
 - Admin → LLM Access can add, update, and remove an optional **Title
   generation provider** (Base URL, model, write-only API key). The API key is
-  never returned to the browser; an empty key on update keeps the stored key.
-- The gateway resolves that provider for new and resumed sessions and sends it
-  separately as `title_llm` in runtime `CreateSession` (protos `v0.16.0`).
-  The runtime uses it only for automatic chat titles; chat replies and the
-  frozen session configuration stay on the session's own model. When the title
-  provider is unset or its fetch fails, titles continue to use the session
-  model.
+  write-only key can be retained for model changes at the same HTTPS Base URL.
+  Preview settings store only whether a key was entered.
+- The runtime resolves the provider through a private, authenticated gateway
+  lookup immediately before each title attempt. Removal takes effect on the
+  next lookup, including a delayed retry. If lookup fails or the provider is
+  absent, titles use the session model.
 - The title provider receives only the user message used to generate the
   title, not the rest of the conversation, and its configuration never enters
   transcript or model context.

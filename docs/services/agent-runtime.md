@@ -42,10 +42,11 @@ After the first completed Chat turn of a session that began empty, the runtime
 makes one detached one-shot title request seeded with that turn's user message,
 sanitizes the result, and reports it through `session.v1.SetTitle`. Failures
 warn and never affect the chat; the current runtime makes one delayed retry.
-`CreateSession.title_llm`, when the gateway supplies a complete platform
-title provider, is used for this request only. The chat model, frozen session
-configuration, and transcript still use `CreateSession.llm`. Without a
-complete `title_llm`, titles keep using the session's own model. The title
+The runtime reads the current platform title provider before each attempt
+using `TITLE_PROVIDER_URL` and the dedicated
+`TITLE_PROVIDER_SERVICE_TOKEN`. If lookup is disabled, the provider is
+missing, or the lookup fails, titles use the session's own model. The chat
+model, frozen session configuration, and transcript use `CreateSession.llm`. The title
 request is not written into the conversation and does not affect the model's
 context.
 

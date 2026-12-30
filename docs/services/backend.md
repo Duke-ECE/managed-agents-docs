@@ -113,15 +113,14 @@ as chat providers. The optional title provider is the `purpose='title'` row
 configured from Admin → LLM Access. `GET`, `PUT`, and `DELETE
 /api/admin/llm-providers/title` are admin-only; reads return `base_url`,
 `model`, `configured`, and `has_api_key` but never the API key. Creating a
-provider requires a key; updating one with an empty key preserves the stored
-key, and removing it restores the session-model fallback.
+provider requires an HTTPS Base URL and a key. An update without a key can
+change the model while preserving the current key for the same Base URL.
+Removing the provider restores the session-model fallback.
 
-For each new or resumed session, the backend resolves the title provider and
-sends it separately as `title_llm` in the runtime `CreateSession` request.
-The runtime uses it only for the automatic chat title; the chat reply, frozen
-session config, and transcript remain on the session's own model. When the
-title provider is unset, incomplete, or its fetch fails, the runtime keeps
-using the session model for titles. The provider receives only the user
+Before each title request and retry, the runtime reads the current provider
+at `GET /internal/llm-providers/title`. The private route uses the dedicated
+`TITLE_PROVIDER_SERVICE_TOKEN` and disables response caching. When the
+provider is missing or unavailable, the runtime uses the session model. The provider receives only the user
 message used to generate the title, not the rest of the conversation.
 
 ## Environment
