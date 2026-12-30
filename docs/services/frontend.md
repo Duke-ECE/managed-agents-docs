@@ -83,6 +83,8 @@ sits beside the conversation. Chat is reached through `/chat` →
   dismiss, with delete still behind a confirmation dialog). Each project row
   exposes a **New chat in this project** action beside rename, which opens a
   new chat with that project preselected.
+  Project rows and chat rows share the same compact height; an ended chat
+  shows its `ended` badge inline on the title row.
 - Choose an agent and project in the composer footer. A new chat shows
   selectable Agent and Project controls; an existing chat shows the fixed
   Agent and Project chips with project actions. The **Context** button opens
