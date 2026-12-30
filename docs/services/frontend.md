@@ -76,7 +76,10 @@ sits beside the conversation. Chat is reached through `/chat` →
   `PATCH /api/workspaces/:id/title` and can be changed in the chat list or
   the Projects page; renaming a project does not change its chats. The chat
   list divider supports pointer drag, keyboard adjustment, and double-click
-  reset, and remembers its width per browser.
+  reset, and remembers its width per browser. Chat rows do not display a
+  relative timestamp inline; hovering the row shows it in the tooltip. Each
+  project row exposes a **New chat in this project** action beside rename,
+  which opens a new chat with that project preselected.
 - Choose an agent and project in the composer footer. A new chat shows
   selectable Agent and Project controls; an existing chat shows the fixed
   Agent and Project chips with project actions. The **Context** button opens
