@@ -13,9 +13,11 @@ All notable changes to PolyAgent are documented here.
 - The chat view shows **Completed in …** for a completed turn and a measured
   call-to-result time for each expanded tool step. Execution step headers are
   summarized from ranked tool categories, such as "Ran 2 commands and updated
-  1 file", while retaining failed-step markers. A new read-only **Trajectory**
-  dialog lists every saved turn with its prompt, reply, tool steps, timing,
-  and token usage.
+  1 file", while retaining failed-step markers. The session header now has
+  **Chat / Trajectory** tabs (the selected view is preserved as
+  `?view=trajectory`); the read-only **Trajectory** view lists every saved turn
+  with its prompt, reply, tool steps, timing, and token usage, has a Refresh
+  action, and leaves the composer available for sending back in Chat.
 - The **Context** dialog now reads the session transcript and shows the system
   prompt and frozen model configuration actually recorded for the session, with
   the current agent template prompt marked as a fallback when nothing was

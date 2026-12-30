@@ -98,12 +98,16 @@ sits beside the conversation. Chat is reached through `/chat` →
   "Ran 2 commands and updated 1 file", and each expanded row shows its measured
   call-to-result time. System prompt and config transcript records remain
   hidden from the chat content.
-- The **Trajectory** button opens a read-only dialog that loads the full
-  durable transcript and lists every saved turn with its user prompt,
-  assistant reply, tool steps, completion duration when measurable, and token
-  usage. In-flight turns are not persisted and appear only after they are
-  saved. Durations come from preserved per-event timestamps and are omitted
-  for older transcripts whose records share one append time.
+- Existing sessions show **Chat / Trajectory** tabs in the session header. The
+  selected view is in the URL (`?view=trajectory`; Chat is the default) so a
+  refresh or shared link opens the same view. The read-only **Trajectory** view
+  loads the full durable transcript and lists every saved turn with its user
+  prompt, assistant reply, tool steps, completion duration when measurable, and
+  token usage; a Refresh action reloads the recorded turns. In-flight turns are
+  not persisted and appear only after they are saved. The composer remains
+  available, and sending from Trajectory returns to Chat. Durations come from
+  preserved per-event timestamps and are omitted for older transcripts whose
+  records share one append time.
 - A compact status line above the composer covers response generation,
   starting sandbox, running tool steps, interrupted turns that were not
   saved, and the last turn's input/output token counts. Assistant messages no
