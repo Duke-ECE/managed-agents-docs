@@ -106,6 +106,12 @@ read-only `ExecuteWorkspaceTool(read)` failure (for example a missing
 uncertain, so the remaining tool calls in the same turn can proceed. Other tool
 failures retain the lease fencing behavior.
 
+Workspace and legacy session tool requests also carry an optional
+`permission_mode`. A `read-only` request may execute only the read tool;
+write, edit, and bash are rejected with `PERMISSION_DENIED` before the manager
+touches the sandbox. An empty or `workspace-write` value preserves the
+previous behavior.
+
 ## The pool
 
 A controller (5s tick) keeps `POOL_SIZE` warm sandboxes. Pod label

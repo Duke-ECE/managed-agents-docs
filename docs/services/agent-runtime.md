@@ -7,8 +7,8 @@ any OpenAI-compatible LLM endpoint.
 ## What it serves
 
 `runtime.v1.AgentService`: `CreateSession` (adopts the session-manager's
-`session_id` when provided), `EndSession`, `ListSessions`, and
-server-streaming `Chat`.
+`session_id` when provided), `SetSessionPermission`, `EndSession`,
+`ListSessions`, and server-streaming `Chat`.
 
 Chat stream events (translated 1:1 by the backend into SSE):
 `text_delta`, `tool_call`, `tool_result`, `error`, `done` (with token
@@ -81,6 +81,17 @@ sandbox manager's `sandbox.v3.SessionSandboxService` when
 `SANDBOX_MANAGER_ADDR` is configured. Tool calls for the same session share
 a CubeSandbox workspace during the bounded development pilot. An unset
 address uses `NullExecutor` and reports that tool execution is unavailable.
+
+`CreateSession` and `SetSessionPermission` accept `permission_mode`
+(`read-only` or `workspace-write`; empty means `workspace-write`).
+`read-only` keeps only the `read` tool from the agent template whitelist;
+`bash` is disabled because its writes are not confined by a read-only mount.
+`workspace-write` keeps the existing tool behavior. The runtime also adds a
+request-time `fileAccess` system section describing the active mode, so the
+model is told when tools are unavailable or restored. A live switch rebuilds
+the tool set; an in-progress turn rejects it with `FAILED_PRECONDITION`.
+Managed workspace tool calls use `WorkspaceLifecycleService.ExecuteWorkspaceTool`
+under the turn's task lease and carry the same permission value.
 
 The local Alibaba integration branch adds optional `SANDBOX_SERVICE_TOKEN`
 support on ensure, execute and close RPCs. It is distinct from `SERVICE_TOKEN`

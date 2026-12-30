@@ -43,6 +43,8 @@ curl -sS -X POST 'https://api-managed-agent.colab.duke.edu/api/sessions' \
 The JSON response contains a `session_id`. Save it for the next calls.
 Requests with a missing or inaccessible agent ID fail; an API key cannot
 create a session without an agent ID.
+Add `"permission_mode":"read-only"` to create an inspection-only session;
+the default is `workspace-write`.
 
 ## 2. Stream a reply
 
@@ -90,9 +92,11 @@ transcripts belong to the API key's owner.
 | --- | --- | --- |
 | `POST` | `/api/sessions` | Create a session with an existing `agent_id` |
 | `GET` | `/api/sessions?limit=&offset=` | List your sessions |
+| `GET` | `/api/sessions/:id` | Read one session record and its permission preset |
 | `POST` | `/api/sessions/:id/messages` | Send a message; receive an SSE stream |
 | `GET` | `/api/sessions/:id/messages?limit=&before_seq=` | Read the transcript |
 | `PATCH` | `/api/sessions/:id/title` | Rename a session |
+| `PATCH` | `/api/sessions/:id/permission` | Switch between `read-only` and `workspace-write` |
 | `DELETE` | `/api/sessions/:id` | End a session |
 | `DELETE` | `/api/sessions/:id?purge=true` | Delete the session and transcript |
 

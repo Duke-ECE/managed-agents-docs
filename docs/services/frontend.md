@@ -87,7 +87,13 @@ sits beside the conversation. Chat is reached through `/chat` →
   shows its `ended` badge inline on the title row.
 - Choose an agent and project in the composer footer. A new chat shows
   selectable Agent and Project controls; an existing chat shows the fixed
-  Agent and Project chips with project actions. There is no separate Context
+  Agent and Project chips with project actions. The composer also shows a
+  **Read Only / Project Write** permission chip. New chats choose it before
+  sending; existing active chats can switch it, and the durable value is
+  restored after reload. Switching is disabled during a turn or after the chat
+  ends, and a failed switch is reported inline. The client reads an old
+  chat's record through `GET /api/sessions/:id` when it is not in the loaded
+  first page, so the permission chip reflects the durable value. There is no separate Context
   dialog. Each completed Chat turn shows a **Completed in …** process
   disclosure (the latest turn opens expanded by default, or is a static
   **Completed in …** line when nothing new was injected). It lists only context

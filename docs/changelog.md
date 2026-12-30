@@ -2,6 +2,24 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-12-30 — Per-chat Read Only and Project Write
+
+- Chat now has a per-session file-access preset: **Read Only** or **Project
+  Write**. The composer chip selects it for a new chat and switches it on an
+  active chat; the durable value survives reload, and switching is disabled
+  during a turn or after the chat ends. Read Only keeps only the inspection
+  tool, while Project Write preserves the existing file and command tools.
+- `session-manager` stores `permission_mode` on each session (migration
+  `20261230010000_session_permission_mode.sql`, default `workspace-write`) and
+  exposes `SetPermission`. The gateway accepts the mode on session creation,
+  returns it from `GET /api/sessions/:id` and session lists, and switches it
+  with `PATCH /api/sessions/:id/permission`; resume reuses the durable value.
+- The runtime filters model-facing tools for the active mode and injects a
+  request-time `fileAccess` system section, so the model is told which tools
+  are available. The sandbox manager independently rejects write, edit, and
+  command requests carrying `permission_mode=read-only`. The permission
+  contract is additive in protos `v0.15.1`.
+
 ## 2026-12-29 — Chat timing, trajectory, and recorded context
 
 - Completed turns now preserve real event times: `agent-runtime` stamps the

@@ -12,6 +12,7 @@ data. Storage is Supabase Postgres via PostgREST with a service key.
 | `GetSession` | owner only → else `PERMISSION_DENIED` |
 | `ListSessions` | returns only the caller's sessions |
 | `EndSession` | owner only; marks `ended` (idempotent) |
+| `SetPermission` | owner or service token; switches `permission_mode` on an active session; ended sessions → `FAILED_PRECONDITION` |
 | `AppendTurn` | **service token only** (`x-service-token`); trusted runtime callers; appends to `ended` sessions rejected with `FAILED_PRECONDITION` (ended is terminal — transcripts stay readable) |
 | `GetTranscript` | owner reads freely; authenticated non-owner → `PERMISSION_DENIED`; no user identity → service token (runtime hydration path) |
 
@@ -21,8 +22,8 @@ errors gained `KindFailedPrecondition`, mapped to
 
 ## Tables
 
-`agent_sessions(id, user_id, status, llm_model, created_at, last_active,
-ended_at)` and `agent_messages(id, session_id → cascade, seq, role,
+`agent_sessions(id, user_id, status, llm_model, permission_mode, created_at,
+last_active, ended_at)` and `agent_messages(id, session_id → cascade, seq, role,
 content jsonb, created_at)`. Both RLS-enabled with **no policies** — only
 the service role can read or write, and only this service (and the
 backend) holds that key. `AppendMessages` also bumps `last_active`, so
@@ -30,6 +31,10 @@ backend) holds that key. `AppendMessages` also bumps `last_active`, so
 `AppendTurn` preserves a valid RFC 3339 `created_at` supplied on each
 `TurnMessage`; absent or malformed values keep the database's append-time
 default, so older callers and invalid input do not fail the append.
+`permission_mode` is `read-only` or `workspace-write`; migration
+`20261230010000_session_permission_mode.sql` adds it with a
+`workspace-write` default, so existing sessions keep their behavior. Empty
+legacy values are interpreted as `workspace-write`.
 
 ## Environment
 
