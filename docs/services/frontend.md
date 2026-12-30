@@ -118,7 +118,8 @@ sits beside the conversation. Chat is reached through `/chat` →
   not persisted and appear only after they are saved. The composer remains
   available, and sending from Trajectory returns to Chat. Durations come from
   preserved per-event timestamps and are omitted for older transcripts whose
-  records share one append time.
+  records share one append time. Selecting another chat from the sidebar while
+  Trajectory is active opens that chat's Trajectory view as well.
 - A compact status line above the composer covers response generation,
   starting sandbox, running tool steps, interrupted turns that were not
   saved, and the last turn's input/output token counts. Assistant messages no
