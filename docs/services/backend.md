@@ -33,6 +33,7 @@ internal behavior and service configuration.
 | GET | `/api/sessions/:id/workspace/operations/:op` | yes | Owner-scoped lifecycle operation status |
 | GET/POST/DELETE | `/api/admin/members` | admin | Whitelist CRUD (DELETE takes `/:email`) |
 | GET/PUT/DELETE | `/api/admin/llm-providers/title` | admin | Read, save, or remove the optional title-generation provider; the API key is write-only |
+| POST | `/api/sessions/:id/title/regenerate` | owner | Generate and persist a title from recent user messages using the configured title provider. Returns `{"title":"…"}`. |
 
 Project display names are independent of workspace identity and chat titles.
 The gateway stores owner-scoped overrides in the RLS-locked `workspace_titles`
