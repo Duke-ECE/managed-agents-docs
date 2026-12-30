@@ -31,6 +31,10 @@ internal behavior and service configuration.
 | GET | `/api/sessions/:id/workspace` | yes | Owner-scoped workspace state for a chat session |
 | POST | `/api/sessions/:id/workspace/actions` | yes | Owner-scoped pause/resume/release action |
 | GET | `/api/sessions/:id/workspace/operations/:op` | yes | Owner-scoped lifecycle operation status |
+| POST | `/api/uploads` | yes | Create an owner-scoped upload batch manifest (gateway proxy to sandbox-manager staging) |
+| GET | `/api/uploads/:id` | yes | Reconcile a batch's file upload state and expiry |
+| PUT | `/api/uploads/:id/files/:fileID` | yes | Upload one file (1 MiB maximum) to the staged batch |
+| DELETE | `/api/uploads/:id` | yes | Remove an unbound batch; a bound batch returns `409` |
 | GET/POST/DELETE | `/api/admin/members` | admin | Whitelist CRUD (DELETE takes `/:email`) |
 | GET/PUT/DELETE | `/api/admin/llm-providers/title` | admin | Read, save, or remove the optional title-generation provider; the API key is write-only |
 | POST | `/api/sessions/:id/title/regenerate` | owner | Generate and persist a title from recent user messages using the configured title provider. Returns `{"title":"…"}`. |
@@ -124,6 +128,30 @@ at `GET /internal/llm-providers/title`. The private route uses the dedicated
 provider is missing or unavailable, the runtime uses the session model. The provider receives only the user
 message used to generate the title, not the rest of the conversation.
 
+## Project uploads
+
+The gateway owns upload authentication and chat orchestration; the
+sandbox-manager's internal staging service owns the files, TTL, and import.
+`WORKSPACE_UPLOAD_URL` points at that private service and
+`WORKSPACE_UPLOAD_TOKEN` is the dedicated bearer secret shared with the
+manager. When either is unset, `/api/uploads*` answers `503` and chat turns
+without `upload_batch_id` behave as before.
+
+The authenticated gateway injects the owner identity and proxies batch
+creation, per-file upload, status, and cancellation. It never forwards user
+credentials to the staging service and never sends its token, owner header,
+OSS credentials, or file bytes to the browser. Batch manifests accept 200
+files, 1 MiB per file, and 100 MiB per batch.
+
+`POST /api/sessions/:id/messages` accepts an optional `upload_batch_id`. The
+gateway verifies the owner, active session, and `workspace-write` permission,
+imports the batch through the manager before opening the SSE stream, and sends
+the structured `runtime.v1.ProjectAttachment` list in
+`ChatRequest.attachments` (protos `v0.17.0`). An empty message with an upload
+uses `List the uploaded project files.`. Import errors occur before the stream
+opens so the composer can preserve its draft for retry. A read-only or ended
+session is rejected with `409`; an already-bound batch cannot be deleted.
+
 ## Environment
 
 The local Alibaba integration branch adds optional `SANDBOX_SERVICE_TOKEN` bearer
@@ -139,6 +167,8 @@ changes are locally verified, not deployed.
 | `PORT` | `8080` | |
 | `RUNTIME_ADDR` | `agent-runtime:50052` | lazy gRPC dial |
 | `SESSION_MANAGER_ADDR` | `session-manager:50053` | unset = legacy runtime-backed sessions |
+| `WORKSPACE_UPLOAD_URL` | — | private sandbox-manager upload service URL; unset disables uploads |
+| `WORKSPACE_UPLOAD_TOKEN` | — | dedicated upload-service bearer secret; must match the manager |
 | `SUPABASE_URL` | — | unset = auth disabled (open mode) |
 | `SUPABASE_SERVICE_ROLE_KEY` | — | enables the default-provider feature (needs `SUPABASE_URL` too) |
 

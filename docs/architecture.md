@@ -85,6 +85,22 @@ The backend verifies it against the Supabase JWKS endpoint; the JWT
    same id — hydrated from the transcript — and retries the turn once.
    `ended` sessions refuse with 410; mid-stream `NOT_FOUND` is fatal.
 
+### Upload files to a project
+
+1. With uploads enabled, the composer stages files through `POST /api/uploads`
+   and one `PUT` per file. The gateway proxies to the sandbox-manager's private
+   staging service with a dedicated token and the authenticated owner; bytes
+   live in the OSS `incoming/` prefix until import or expiry.
+2. Send posts `upload_batch_id` with the chat message. The gateway checks
+   session ownership and workspace-write access, asks the manager to import
+   under the workspace lease, and only then opens the SSE stream.
+3. The manager verifies the manifest and publishes the batch under
+   `/workspace/uploads/<batch-id>/`; a successful import marks the project
+   workspace dirty so the existing save/release archive flow includes the files.
+4. The gateway sends resolved attachment metadata in `ChatRequest.attachments`
+   (protos `v0.17.0`). The runtime gives the agent file references and records
+   the metadata on the saved user message; the console renders it as file chips.
+
 ### Read history
 
 Frontend `GET /api/sessions/:id/messages` → backend → session-manager

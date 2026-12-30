@@ -36,6 +36,19 @@ Each record carries an RFC 3339 event time: the system/config/user records use
 the request start, the assistant record uses turn completion, and tool
 call/result records use their execution start and completion.
 
+## Project attachments
+
+`ChatRequest.attachments` (protos `v0.17.0`) carries
+`{name, path, size}` references for files the gateway imported into the
+project before the turn. The runtime appends the structured references to the
+model prompt so the agent can read the resolved sandbox paths with its tools,
+and records the same list on the user transcript payload. The user message
+text stays separate for display and title generation; attachment metadata never
+replaces the chat text. Hydration restores persisted attachment objects (and
+legacy path strings) to older history. Requests without attachments behave
+unchanged, and metadata outside `/workspace/uploads/` or containing traversal
+segments is rejected before the session lookup.
+
 ## Session titles
 
 After the first completed Chat turn of a session that began empty, the runtime

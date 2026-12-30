@@ -112,6 +112,30 @@ write, edit, and bash are rejected with `PERMISSION_DENIED` before the manager
 touches the sandbox. An empty or `workspace-write` value preserves the
 previous behavior.
 
+## Project upload staging and import
+
+When `WORKSPACE_UPLOAD_TOKEN` is set, the lifecycle manager also serves a
+private HTTP staging API on port 50054. The gateway authenticates the browser
+and proxies `/api/uploads*` to this service using that token plus the
+authenticated owner header; the service is not published to browsers. Batch
+metadata is stored under the required `WORKSPACE_UPLOAD_STATE_DIR` (a
+persistent volume in local Compose; the image creates
+`/var/lib/polyagent/uploads` but the environment variable must name it), and
+staged file bytes use the existing workspace bucket
+under `<workspace-prefix>incoming/<owner>/<batch>/<item>`.
+
+The staging service enforces 200 files, 1 MiB per file, 100 MiB per batch,
+a 24-hour TTL, and per-owner active/retained quotas. Its hourly sweep removes
+expired staging metadata and blobs. A batch is unbound until the gateway
+imports it with a session; deleting a bound batch returns `409`. Import acquires
+the workspace task lease, stages files under a temporary directory beneath
+`/workspace/uploads`, verifies sizes and SHA-256 digests, and publishes with
+`renameat2(RENAME_NOREPLACE)` so a retry never overwrites an existing batch.
+The existing save/release archive flow persists imported files. This staging
+metadata is local to one manager replica, so the current implementation
+requires a single manager replica; multi-replica deployment needs shared
+batch metadata.
+
 ## The pool
 
 A controller (5s tick) keeps `POOL_SIZE` warm sandboxes. Pod label

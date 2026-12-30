@@ -102,7 +102,17 @@ sits beside the conversation. Chat is reached through `/chat` →
   ends, and a failed switch is reported inline. The client reads an old
   chat's record through `GET /api/sessions/:id` when it is not in the loaded
   first page, so the permission chip reflects the durable value. There is no separate Context
-  dialog. Each completed Chat turn shows a **Completed in …** process
+  dialog. When `VITE_WORKSPACE_UPLOADS=1` and shared workspaces are enabled,
+  a `+` button left of the composer controls opens **Upload files** and
+  **Upload folder**. The queue above the input shows the selected root folder,
+  file count and total size, per-file upload percentage, remove, remove-all,
+  and retry-failed controls. Files are staged before Send; a ready batch can
+  be sent with empty text using `List the uploaded project files.`. Read Only
+  and ended chats disable uploads with an explanation, and the server enforces
+  the same rule. An import error before the turn starts keeps the draft and
+  files for retry. User messages in Chat and Trajectory show read-only file
+  chips with the relative path and size, including after reload. Each completed
+  Chat turn shows a **Completed in …** process
   disclosure (the latest turn opens expanded by default, or is a static
   **Completed in …** line when nothing new was injected). It lists only context
   newly recorded for that turn: a system prompt, frozen model configuration

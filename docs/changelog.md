@@ -2,6 +2,32 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-12-30 — Upload files and folders into a project
+
+- With `VITE_WORKSPACE_UPLOADS=1` and shared workspaces, the chat composer has
+  an upload menu beside the Agent/Project/Permission controls. It supports
+  multiple files and a folder (preserving relative paths), shows per-file
+  upload progress and a count/size summary, and offers remove, remove-all, and
+  retry-failed controls. Read Only and ended chats disable uploads with an
+  explanation; the gateway enforces the same rule. A textless send with a
+  ready batch uses `List the uploaded project files.`.
+- Files are staged before Send through gateway-authenticated
+  `/api/uploads*` routes backed by a private sandbox-manager staging service.
+  Staging uses the existing workspace OSS bucket's `incoming/` prefix, a
+  24-hour TTL, and per-owner quotas; imports happen under the workspace task
+  lease before the model turn. Limits are 200 files, 1 MiB per file, and
+  100 MiB per batch. Import verifies relative paths, sizes, and SHA-256 and
+  publishes with no-overwrite semantics, so a retry cannot replace an existing
+  batch.
+- Protos `v0.17.0` adds `runtime.v1.ProjectAttachment {name, path, size}` and
+  `ChatRequest.attachments`. The runtime gives the agent resolved file
+  references and records the metadata on the saved user message; Chat and
+  Trajectory render file chips, including after reload. An import failure
+  before the SSE stream keeps the composer draft and staged files for retry.
+- Staging metadata is local to one sandbox-manager replica in this release;
+  multi-replica deployment needs shared metadata. The browser does not
+  receive staging tokens, OSS credentials, or file bytes.
+
 ## 2026-12-30 — Title-generation LLM provider
 
 - `llm_providers` rows now carry a `purpose` (`chat` or `title`), with the

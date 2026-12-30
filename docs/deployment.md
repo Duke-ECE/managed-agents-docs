@@ -84,6 +84,14 @@ The Admin → LLM Access title-generation provider requires
 Apply it before deploying backend code that resolves `purpose='chat'` and
 `purpose='title'` rows; existing provider rows are preserved as chat providers.
 
+Project file uploads require `WORKSPACE_UPLOAD_TOKEN` on the sandbox-manager
+and backend, a matching `WORKSPACE_UPLOAD_URL` (for local Compose,
+`http://sandbox-manager:50054`), and `VITE_WORKSPACE_UPLOADS=1` for the web
+build. They also require shared workspaces. The manager needs a persistent
+`WORKSPACE_UPLOAD_STATE_DIR` volume and, for this first release, one replica
+because batch metadata is local. Uploads require no database migration; the
+web console's first composer flag build is the only other new input.
+
 Migrations live per-repo under `supabase/migrations/` with **timestamped
 versions** (`YYYYMMDDHHMMSS_name.sql`) — plain counters collide across
 repos and `db push` silently skips the loser.
