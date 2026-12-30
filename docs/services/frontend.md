@@ -81,13 +81,15 @@ sits beside the conversation. Chat is reached through `/chat` →
   selectable Agent and Project controls; an existing chat shows the fixed
   Agent and Project chips with project actions. The **Context** button opens
   a read-only dialog with the chat identity, active agent/model/provider,
-  tools, linked project, and the context actually recorded in the session
-  transcript: system prompt(s), frozen model configuration (API keys are never
-  shown), and any recorded workspace instruction context. The current agent
-  template's prompt is a clearly labeled fallback when no prompt was
-  recorded. The dialog reports when no workspace instruction files such as
-  AGENTS.md are recorded; PolyAgent does not currently inject them into a
-  session.
+  linked project, and the context actually recorded in the session transcript:
+  system prompt(s), frozen model configuration (API keys are never shown),
+  workspace instruction files, and the model-facing tool definitions. The
+  current agent template's prompt is a clearly labeled fallback when no prompt
+  was recorded. When the workspace has a root `AGENTS.md`, the dialog shows
+  it as **Injected** with its content; otherwise it shows the recorded
+  **Not found** / **Workspace read unavailable** / **Empty file** state. Tool
+  definitions list each recorded tool with its description and parameter JSON
+  Schema.
 - Consecutive tool calls and results appear before the final answer as one
   two-level **Execution steps** group. The outer control reveals the step
   rows, which list each tool, its argument summary, and running/failed/success

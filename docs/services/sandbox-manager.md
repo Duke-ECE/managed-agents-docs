@@ -99,6 +99,13 @@ limit defaults to **Unlimited** and counts creating, running, and sleeping
 instances at allocation time. The earlier bounded pilot above remains a
 separate profile.
 
+Runtime tool execution uses the manager's workspace task lease
+(`BeginWorkspaceTask` / `RenewWorkspaceTask` / `EndWorkspaceTask`). A
+read-only `ExecuteWorkspaceTool(read)` failure (for example a missing
+`/workspace/AGENTS.md` probe) returns `NotFound` without marking the task lease
+uncertain, so the remaining tool calls in the same turn can proceed. Other tool
+failures retain the lease fencing behavior.
+
 ## The pool
 
 A controller (5s tick) keeps `POOL_SIZE` warm sandboxes. Pod label

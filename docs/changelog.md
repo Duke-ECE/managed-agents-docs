@@ -21,9 +21,12 @@ All notable changes to PolyAgent are documented here.
 - The **Context** dialog now reads the session transcript and shows the system
   prompt and frozen model configuration actually recorded for the session, with
   the current agent template prompt marked as a fallback when nothing was
-  recorded. API keys are never displayed. The dialog states when no workspace
-  instruction files (such as AGENTS.md) are recorded; PolyAgent does not
-  currently inject them into a session.
+  recorded. API keys are never displayed. When the sandbox workspace contains
+  a root `AGENTS.md`, the runtime now reads it inside the turn's workspace task
+  lease and injects it into each model request (64 KiB cap); the dialog shows
+  the recorded instruction state and content, and lists the model-facing tool
+  definitions with descriptions and parameter JSON Schema. A missing file is
+  recorded as Not found rather than fencing the turn.
 
 ## 2026-12-29 — Chat workspace UI, execution steps, and project names
 

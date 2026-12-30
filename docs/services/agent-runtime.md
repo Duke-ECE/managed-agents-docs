@@ -36,6 +36,25 @@ Each record carries an RFC 3339 event time: the system/config/user records use
 the request start, the assistant record uses turn completion, and tool
 call/result records use their execution start and completion.
 
+## Workspace instructions and tool definitions
+
+At the start of each turn, inside the same workspace task lease that owns the
+turn, the runtime reads the root `/workspace/AGENTS.md` through the managed
+read-only tool path. The first turn may wake the workspace during this read.
+The file is read each turn so edits made by tools take effect; retention is
+bounded to 64 KiB with UTF-8-safe truncation, and the content is injected as an
+escaped `<workspace_instructions>` section of the request's system prompt
+without changing durable conversation messages. Read failures are recorded as
+context states (missing, unavailable, truncated, empty) and never fabricate
+instructions. When the runtime has no workspace read capability it does not
+attempt the read.
+
+The runtime records the instruction state as a `role: "instructions"`
+transcript record when it changes, and the model-facing tool declarations
+(name, description, parameter JSON Schema) as a `role: "tools"` record when
+they change. These context records are consumed by the web Context dialog; they
+are not chat content.
+
 ## Hydration
 
 When `CreateSession` carries a caller-provided `session_id` and no live
