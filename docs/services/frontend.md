@@ -124,7 +124,10 @@ sits beside the conversation. Chat is reached through `/chat` →
   loads the full durable transcript and lists every saved turn with its user
   prompt, injected context, assistant reply, tool steps, completion duration
   when measurable, and token usage; a Refresh action reloads the recorded
-  turns. In-flight turns are not persisted and appear only after they are
+  turns. The user prompt is labeled **You** and right-aligned in an accent
+  bubble; the assistant reply is labeled **Assistant** and left-aligned in a
+  neutral bubble, so the two roles are visually distinct without tool steps.
+  In-flight turns are not persisted and appear only after they are
   saved. The composer remains
   available, and sending from Trajectory returns to Chat. Durations come from
   preserved per-event timestamps and are omitted for older transcripts whose

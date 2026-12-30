@@ -2,6 +2,12 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-12-30 — Trajectory role labels
+
+- The read-only **Trajectory** view now labels each user prompt **You** and
+  each assistant reply **Assistant**, using right/left Chat-style bubbles so
+  the question and answer are distinguishable when a turn has no tool steps.
+
 ## 2026-12-30 — Per-chat Read Only and Project Write
 
 - Chat now has a per-session file-access preset: **Read Only** or **Project
