@@ -133,6 +133,15 @@ sits beside the conversation. Chat is reached through `/chat` →
   preserved per-event timestamps and are omitted for older transcripts whose
   records share one append time. Selecting another chat from the sidebar while
   Trajectory is active opens that chat's Trajectory view as well.
+- Console dropdowns (the header theme menu, Sessions time range, composer
+  Agent and Permission controls, Projects project picker, and LLM Access role
+  pickers) use the shared `Select` primitive. Each popup is portal-rendered
+  with the same neutral surface, border, and shadow as the other console
+  menus, so table and card containers do not clip it; the checked row uses a
+  neutral fill and a check mark instead of the browser's native blue
+  highlight. Menus near the composer open upward and stay within the
+  viewport, and arrow-key opening, Escape dismissal, and mouse selection all
+  work.
 - A compact status line above the composer covers response generation,
   starting sandbox, running tool steps, interrupted turns that were not
   saved, and the last turn's input/output token counts. Assistant messages no

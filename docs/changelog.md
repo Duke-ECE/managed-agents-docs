@@ -2,6 +2,18 @@
 
 All notable changes to PolyAgent are documented here.
 
+## 2026-12-30 — Consistent console dropdowns
+
+- Console dropdowns now use a shared Radix-based `Select` instead of the
+  browser's native `<select>`: the header theme menu, Sessions time range,
+  composer Agent and Permission controls, Projects project picker, and LLM
+  Access role pickers. Every popup uses the same rounded neutral surface,
+  border, and shadow as the app's other menus, opens through a portal so table
+  and card containers do not clip it, and marks the checked row with a neutral
+  fill and a check mark instead of the native blue highlight.
+- Menus near the composer open upward and stay within the viewport. Arrow-key
+  opening, Escape dismissal, and mouse selection work on the new controls.
+
 ## 2026-12-30 — Trajectory role labels
 
 - The read-only **Trajectory** view now labels each user prompt **You** and
